@@ -7,7 +7,7 @@
 
 | ID | Scope | Priority | Depends on | Status | Gate |
 |---|---|---|---|---|---|
-| MSCT-01 | Verify model rights, author and public redistribution permission | P0 | — | BLOCKED | G0 |
+| MSCT-01 | Verify model rights, author and public redistribution permission (closed 2026-12-08: model changed, old model will not be used) | P0 | — | DONE | G0 |
 | MSCT-02 | Real AI Robot GLB audit: hierarchy, mesh/material mapping, textures, scale, hashes | P0 | — | DONE | G0 |
 | MSCT-03 | Versioned AI Robot adapter, typed part selectors and asset registry | P0 | MSCT-01,02 | DONE | G0/G1 |
 | MSCT-04 | Five true independent material palettes (Ocean/Violet/Candy/Lime/Sunshine) | P0 | MSCT-02,03 | DONE | G1 |
@@ -22,17 +22,18 @@
 | MSCT-13 | Parent-approved local preference persistence, age track UX and reset | P1 | MSCT-04,08 | DONE | G3 |
 | MSCT-14 | Accessible 2D fallback, context loss, network/mesh error and reduced motion | P0 | MSCT-03,09 | IN_PROGRESS | G1/G4 |
 | MSCT-15 | Actual-model browser, visual, keyboard, device, performance and regression suite | P0 | MSCT-04..14 | IN_PROGRESS | G4 |
-| MSCT-16 | Public delivery + credit/attribution + Vercel Blob/CDN URL (rights-gated) | P0 | MSCT-01,15 | IN_PROGRESS | G4 |
-| MSCT-17 | Make licensed AI Robot the primary Kids homepage mascot, retain Mimo fallback | P0 | MSCT-01,15,16 | OPEN | G4 |
+| MSCT-16 | Public delivery + credit/attribution + Vercel Blob/CDN URL (rights-gated) | P0 | MSCT-15 | IN_PROGRESS | G4 |
+| MSCT-17 | Make licensed AI Robot the primary Kids homepage mascot, retain Mimo fallback | P0 | MSCT-15,16 | OPEN | G4 |
 | MSCT-18 | Native/mobile mascot support (separate acceptance plan) | P2 | MSCT-14 | OPEN | G4 |
 
 ## Detailed work packages
 
-### MSCT-01 — Rights gate · BLOCKED
+### MSCT-01 — Rights gate · DONE (closed: model changed)
+- **Resolution (2026-12-08):** The mascot model has changed; the old AI Robot model will not be used. This rights gate no longer applies and no longer blocks MSCT-16/17. The checklist below is retained for history only.
 - [ ] Confirm who granted permission and which model/file version.
 - [ ] Capture explicit permission for **derivatives, commercial public use, public hosting, direct GLB download and public GitHub redistribution**; retain any attribution, license and sublicense restrictions.
 - [ ] Record provenance without exposing private correspondence.
-- **Blocker:** User reports permission obtained, but written redistribution evidence/scope has not been archived in this repo or the supplied model bundle.
+- **Former blocker (obsolete):** User reported permission obtained, but written redistribution evidence/scope has not been archived in this repo or the supplied model bundle.
 - **Related:** `docs/assets/ai-robot-license-pending.md`; `packages/assets/candidates.json`.
 
 ### MSCT-02 — Real model audit · DONE (static; runtime check remains in MSCT-03/06)
@@ -120,3 +121,5 @@
 - **2026-11-11 — MSCT-13 verified local automation, marked DONE (not VERIFIED):** User-provided local worktree `ef0427c` ran `pnpm ci:local` PASS (contracts, lint, 15/15 typecheck, 15/15 tests, 8/8 builds; some Turbo tasks cached); four storage unit cases PASS. Browser run originally observed early assertion after reload, fixed in test script at `f0e3992` by waiting for client hydration. Follow-up browser execution PASS `MSCT13_PARENT_APPROVED_DEVICE_SAVE_PASS`, `MSCT13_RELOAD_HYDRATION_PASS`, `MSCT13_LOCAL_RESET_PASS`, `MSCT13_CORRUPT_STORAGE_SAFE_DEFAULT_PASS`. Same QA worktree existing app passed mini learning challenge desktop and mobile reduced-motion, all four MSCT-14 fallback modes, MSCT-15 320/390/768/1280 keyboard viewports, slow-network placeholder and 20 transitions. Scope: consent acknowledgement is not authenticated parental authority; no real-parent consent verification, human accessibility signoff or production learning account integration. No change to MSCT-01 license gate or release readiness.
 
 - **2026-11-11 — MSCT-15 physical-device QA protocol authored:** Added [DEVICE_ACCESSIBILITY_QA.md](DEVICE_ACCESSIBILITY_QA.md) with Safari/iPhone, Chrome/Android, VoiceOver/TalkBack, keyboard/zoom/reduced-motion, resilience, 60s hardware performance capture, data-privacy checks, evidence metadata and human signoff. No real device or performance measurement was executed; MSCT-15 remains IN_PROGRESS. Existing main `74eee714` local CI PASS (15/15 typecheck, 15/15 tests, 8/8 build, Turbo cache). Rights gate MSCT-01 unchanged.
+
+- **2026-12-08 — MSCT-01 closed, model changed:** User decided the mascot model has changed and the old AI Robot model will not be used. MSCT-01 rights gate closed as no longer applicable; removed MSCT-01 dependency from MSCT-16 and MSCT-17. Documentation-only change; no code, asset or test changes. Rights and attribution for the replacement model are not yet recorded.
